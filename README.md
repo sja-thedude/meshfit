@@ -2,6 +2,8 @@
 
 **Live demo: [meshfit.sjapathway.workers.dev](https://meshfit.sjapathway.workers.dev)**
 
+**Demo video: [meshfit.sjapathway.workers.dev/demo](https://meshfit.sjapathway.workers.dev/demo/)**
+
 MeshFit answers the first question a team asks before running an open AI model on its own hardware: will the model I want actually run on the computers I already have? You pick your machines, a model, a quantisation level and a context length. MeshFit shows whether it fits, how it would be split across machines, an estimated speed, what stays private and what it costs a month, with every formula on the page and a real benchmark to check the estimate against.
 
 It is an independent concept I built for my application to General Inference. It is not an official General Inference product.
@@ -22,6 +24,9 @@ To check the idea against the real stack, I installed Mesh LLM on my own laptop,
 4. **Cost.** Electricity for your machines against renting the same tokens. The prices are editable examples.
 5. **Evidence.** The estimate next to a real llama-bench run on my MacBook Pro M1 Pro, with the raw output of all three runs.
 6. **Mesh LLM.** The output of `mesh-llm gpus` on my laptop, one API request through Mesh LLM, and a sketch of how MeshFit could plug into it.
+7. **Built.** What the project shows, with each card pointing at its evidence on the page.
+
+A separate page at `/demo/` plays a two minute walkthrough in my own voice, with burned-in subtitles and clickable chapters.
 
 ![Evidence section with the raw llama-bench output](docs/screenshot-evidence.png)
 
@@ -83,7 +88,7 @@ For dense models the active weights are all the weights. For mixture of experts 
 
 ## Run it locally
 
-The page is one static HTML file with no build step and no runtime dependencies.
+The site is two static HTML pages with no build step and no runtime dependencies.
 
 ```bash
 git clone https://github.com/sja-thedude/meshfit.git
@@ -100,7 +105,7 @@ npx wrangler login      # once
 npx wrangler deploy     # uploads ./public as static assets
 ```
 
-`wrangler.jsonc` names the Worker `meshfit` and serves `./public` as static assets.
+`wrangler.jsonc` names the Worker `meshfit` and serves `./public` as static assets. A small Worker in `src/worker.js` runs only for `/media/*` and adds HTTP Range responses, so the demo video can seek to a chapter before it has fully downloaded.
 
 ### Environment variables
 
@@ -123,11 +128,12 @@ llama-bench -m Qwen3-8B-Q4_K_M.gguf -p 512 -n 128   # run three times, take the 
 
 ## Stack
 
-- One HTML file: hand written HTML, CSS and JavaScript, no framework, no build
+- Two static HTML pages (`/` and `/demo/`): hand written HTML, CSS and JavaScript, no framework, no build
 - Sofia Sans Condensed, Instrument Sans and JetBrains Mono from Google Fonts
 - Cloudflare Workers static assets for hosting
 - llama.cpp `llama-bench` and Mesh LLM for the measurements
 - Playwright with Chrome for layout and console checks at 390 px and 1440 px, light and dark
+- The demo video is rendered frame by frame on a virtual clock (Chrome DevTools Protocol plus ffmpeg), so playback is smooth regardless of machine load; captions are drawn in the page during capture
 
 ## Design notes
 

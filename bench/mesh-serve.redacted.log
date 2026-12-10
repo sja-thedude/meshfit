@@ -1,0 +1,78 @@
+Configuration UI is read-only: no owner identity found. To enable saving config from the UI: mesh-llm auth init --no-passphrase mesh-llm serve --owner-required
+native_runtime: native_runtime runtime_resolution_started
+native_runtime: native_runtime runtime_initialized
+native_runtime: native_runtime runtime_resolution_completed outcome=success
+node_availability: node_availability node_starting
+📡 Invite created for mesh [REDACTED]: [REDACTED INVITE TOKEN]
+⏳ Waiting for peers...
+api ready at http://127.0.0.1:9337
+web console ready at http://127.0.0.1:3131
+📋 startup plan ready: 1 process(es), 2 endpoint(s), 1 model(s)
+model_preparation: model_preparation model_queued model_id=pending-resolution/88cae9e4-3691-4512-93b9-227479d9d076/local-gguf/sha256-d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785
+model_preparation: model_preparation model_resolution_started model_id=pending-resolution/88cae9e4-3691-4512-93b9-227479d9d076/local-gguf/sha256-d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785
+model_loading: model_loading model_load_requested model_id=pending-resolution/88cae9e4-3691-4512-93b9-227479d9d076/local-gguf/sha256-d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785
+model_loading: model_loading model_load_started model_id=pending-resolution/88cae9e4-3691-4512-93b9-227479d9d076/local-gguf/sha256-d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785
+loading model local-gguf/sha256-d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785
+sequence=1 status=Ok emitter=OpenThread: Native runtime started opening model
+sequence=224 status=Ok emitter=OpenThread: Native runtime selected a backend device
+sequence=227 status=Ok emitter=OpenThread: Native runtime finished opening model; waiting for Rust runtime readiness
+skippy thinking probe: model_id=local-gguf/sha256-d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785 template=embedded renderer=skippy-abi-0.1.80 toggle=Observed reasoning_parser=Some(true) efforts=[none] cases: default:46d9202db622 off:46d9202db622 on:3205e0911f59 none:46d9202db622 minimal:3205e0911f59 low:3205e0911f59 medium:3205e0911f59 high:3205e0911f59 xhigh:3205e0911f59 max:3205e0911f59
+kv_runtime_state: kv_runtime_state kv_cache_initialization_completed numeric_summary=native_numeric_summary_0=32768 numeric_summary=native_numeric_summary_1=4 numeric_summary=native_numeric_summary_2=0 numeric_summary=native_numeric_summary_3=0
+kv_runtime_state: kv_runtime_state kv_cache_initialization_started outcome=success
+kv_runtime_state: kv_runtime_state cache_pressure_cleared numeric_summary=native_numeric_summary_0=0 numeric_summary=native_numeric_summary_1=0 numeric_summary=native_numeric_summary_2=0 numeric_summary=native_numeric_summary_3=0
+kv_runtime_state: kv_runtime_state kv_cache_initialization_completed session_id=[REDACTED] numeric_summary=native_numeric_summary_0=32768 numeric_summary=native_numeric_summary_1=4 numeric_summary=native_numeric_summary_2=0 numeric_summary=native_numeric_summary_3=0
+kv_runtime_state: kv_runtime_state kv_cache_initialization_completed outcome=success
+📦 Model loaded: local-gguf/sha256-d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785
+✅ Mesh runtime ready (1 model(s))
+model local-gguf/sha256-d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785 ready on port 58606
+Startup-loaded model 'local-gguf/sha256-d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785' on :58606
+node_availability: node_availability node_accepting_requests
+model_preparation: model_preparation model_resolution_completed model_id=local-gguf/sha256-d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785 outcome=success
+model_preparation: model_preparation model_preparation_completed model_id=local-gguf/sha256-d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785 outcome=success
+model_loading: model_loading native_model_load_completed model_id=local-gguf/sha256-d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785 outcome=success
+model_availability: model_availability native_model_loaded model_id=local-gguf/sha256-d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785
+model_availability: model_availability model_available model_id=local-gguf/sha256-d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785 outcome=success
+node_availability: node_availability available_model_set_changed model_id=local-gguf/sha256-d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785
+inference admitted route=chat_completions source=direct_http method=POST request_id=256145d1-d754-4405-a1bc-bbea371df597 event_id=ac1c4c99-eb57-4e93-aeaf-5fd1c4d091ec channel=requests sequence=61
+inference request route selected route=chat_completions source=direct_http model=local-gguf/sha256-d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019 provider=mesh engine=raw_ingress method=POST request_id=256145d1-d754-4405-a1bc-bbea371df597 event_id=fb8c009a-a8cb-432d-8746-b372007929ad channel=operations sequence=1
+inference request attempt started route=chat_completions source=direct_http model=local-gguf/sha256-d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019 provider=mesh engine=raw_ingress method=POST request_id=256145d1-d754-4405-a1bc-bbea371df597 event_id=965f2c7e-f0c0-4d9d-9e94-73efd687e6b2 channel=operations sequence=2
+request: request request_received request_id=256145d1-d754-4405-a1bc-bbea371df597
+request: request request_admitted request_id=256145d1-d754-4405-a1bc-bbea371df597
+request: request request_execution_started request_id=256145d1-d754-4405-a1bc-bbea371df597
+generation: generation generation_started
+session: session session_active
+generation: generation first_token_produced
+generation: generation generation_progress numeric_summary=generated_token_count=1
+generation: generation generation_progress numeric_summary=generated_token_count=4
+generation: generation generation_progress numeric_summary=generated_token_count=6
+generation: generation generation_progress numeric_summary=generated_token_count=10
+generation: generation generation_progress numeric_summary=generated_token_count=11
+generation: generation generation_progress numeric_summary=generated_token_count=13
+generation: generation generation_progress numeric_summary=generated_token_count=16
+generation: generation generation_progress numeric_summary=generated_token_count=20
+generation: generation generation_progress numeric_summary=generated_token_count=22
+generation: generation generation_progress numeric_summary=generated_token_count=25
+generation: generation generation_progress numeric_summary=generated_token_count=27
+generation: generation generation_progress numeric_summary=generated_token_count=30
+generation: generation generation_progress numeric_summary=generated_token_count=34
+generation: generation generation_progress numeric_summary=generated_token_count=36
+generation: generation generation_progress numeric_summary=generated_token_count=39
+generation: generation generation_progress numeric_summary=generated_token_count=42
+generation: generation generation_progress numeric_summary=generated_token_count=44
+generation: generation generation_progress numeric_summary=generated_token_count=47
+generation: generation generation_progress numeric_summary=generated_token_count=49
+generation: generation generation_progress numeric_summary=generated_token_count=52
+generation: generation generation_progress numeric_summary=generated_token_count=56
+generation: generation generation_progress numeric_summary=generated_token_count=58
+generation: generation generation_progress numeric_summary=generated_token_count=60
+session: session session_idle
+generation: generation stop_condition_reached
+prefill: prefill prefill_completed outcome=success numeric_summary=request_to_first_token_us=1754023
+generation: generation generation_completed outcome=success numeric_summary=generated_token_count=64 numeric_summary=prompt_token_count=34 numeric_summary=decode_elapsed_us=2684014 numeric_summary=decode_tokens_per_second_milli=23472
+session: session session_reset outcome=success numeric_summary=reset_ms=5.59075
+kv_runtime_state: kv_runtime_state cache_pressure_cleared numeric_summary=native_numeric_summary_0=0 numeric_summary=native_numeric_summary_1=0 numeric_summary=native_numeric_summary_2=0 numeric_summary=native_numeric_summary_3=0
+generation: generation generation_progress numeric_summary=generated_token_count=64
+request: request request_completed request_id=256145d1-d754-4405-a1bc-bbea371df597 outcome=success
+request: request request_completed request_id=256145d1-d754-4405-a1bc-bbea371df597 outcome=success
+inference request attempt completed route=chat_completions source=direct_http model=local-gguf/sha256-d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019 provider=mesh engine=raw_ingress method=POST status=200 request_id=256145d1-d754-4405-a1bc-bbea371df597 event_id=d5313460-56b1-4807-8987-633fddc7cd31 channel=operations sequence=3
+inference request completed route=chat_completions source=direct_http model=local-gguf/sha256-d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019 provider=mesh engine=raw_ingress method=POST status=200 request_id=256145d1-d754-4405-a1bc-bbea371df597 event_id=03f9bf49-bd7a-435d-9390-d321e92920a0 channel=requests sequence=62

@@ -1,0 +1,1 @@
+{"model":"local-gguf/sha256-d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785","messages":[{"role":"user","content":"In three sentences, explain why running an AI model on computers a team already owns can keep their data private."}],"max_tokens":256,"temperature":0.7,"stream":false}

@@ -1,0 +1,18 @@
+🖥️ GPU 0
+  Name: Apple M1 Pro
+  Stable ID: metal:0
+  Backend device: MTL0
+  VRAM: 12 GB
+  Bandwidth: unavailable
+  Unified memory: yes
+
+📡 Advertised to the mesh
+  Total device memory: 12.7 GB
+  Driver reserved: 0.0 GB
+  Configured reserve: 2.1 GB (built-in default)
+  Usable for mesh placement: 10.6 GB
+  System RAM: 17.2 GB
+  Host RAM offload: off (0.0 GB more for the local fit with `gpu.host_ram_offload = true`, never advertised)
+  A `serve --max-vram` ceiling would lower the usable share further.
+ggml_metal_pso_cache_flush: failed to serialize pipeline cache: Error Domain=MTLBinaryArchiveDomain Code=3 "Nothing to serialize" UserInfo={NSLocalizedDescription=Nothing to serialize}
+EXIT 0

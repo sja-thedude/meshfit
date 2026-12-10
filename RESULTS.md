@@ -23,7 +23,7 @@ $ sysctl -n hw.memsize
 
 | Tool | Version | Installed with |
 |---|---|---|
-| llama.cpp | 1.1.1 (build 12977, commit 1579b0254), ggml 1.2.0 | `brew install llama.cpp` |
+| llama.cpp | build 12977 (commit 1579b0254), ggml 1.2.0 | `brew install llama.cpp` |
 | Mesh LLM | 0.80.0 | `brew install Mesh-LLM/tap/mesh-llm` |
 
 ## Model file
@@ -145,7 +145,7 @@ MeshFit's preset (10.7 GB) and Mesh LLM's "Usable for mesh placement" figure (10
 Notes on this output, also in the issue draft:
 
 - `VRAM: 12 GB` in the GPU block and `Total device memory: 12.7 GB` in the mesh block appear to describe the same budget with different rounding.
-- `System RAM: 17.2 GB` is 17179869184 bytes in decimal GB; macOS and Apple call this a 16 GB machine.
+- `System RAM: 17.2 GB` is 16 GiB, which is 17.2 GB in decimal units (17179869184 bytes). It is the same memory as the 16 GB in the machine specs above, not a second figure.
 - `Bandwidth: unavailable` on Apple Silicon.
 - The last line, `ggml_metal_pso_cache_flush: failed to serialize pipeline cache ... "Nothing to serialize"`, is printed although the command succeeds.
 
@@ -159,7 +159,7 @@ mesh-llm serve --model /path/to/Qwen3-8B-Q4_K_M.gguf
 
 The API answered on `http://localhost:9337` about 29 seconds after start. `GET /v1/models` listed the model as `local-gguf/sha256-d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785`.
 
-Note: a plain `serve` created a mesh, printed an invite token to the terminal and contacted a public relay, although no `--publish` or `--join` flag was given. The log in `bench/mesh-serve.redacted.log` has the mesh id, invite token and relay host removed.
+Note: a plain `serve` created a mesh and printed an invite token to the terminal, although no `--publish` or `--join` flag was given. The log in `bench/mesh-serve.redacted.log` has the mesh id and invite token removed. In a later check (same command, 2026-12-10), `lsof -nP -a -p <pid> -i` showed an established HTTPS connection to `2a01:4f8:1c1c:695b::1`, which is the address `euc1-1.relay.michaelneale.mesh-llm.iroh.link` (one of the built-in iroh relays) resolves to. `serve --help` lists `--local-model-only` for serving without mesh networking.
 
 ### One test request
 
@@ -210,6 +210,21 @@ Answer text:
 > Running an AI model on computers a team already owns allows them to keep their data private because they control the hardware and software environment. This setup prevents third-party cloud services from accessing or storing sensitive information. By using existing infrastructure, the team maintains full oversight and security of their data throughout the AI development and training processes.
 
 Generation through the API (21.51 tok/s, from `predicted_per_second`) was lower than llama-bench tg128 (25.33 tok/s) on the same file. These measure different things: one cold request with chat templating and a 63 token answer, against a synthetic 128 token generation benchmark. One request is a smoke test, not a benchmark.
+
+### Live answer in the demo video (separate run)
+
+The demo video shows a second, separate request made through Mesh LLM's web console (Chat page) on 2026-12-10, after one warm-up request. Prompt: "Why run AI on computers a team already owns? One sentence." The console's stats line read `16 tok · 17.4 tok/s · TTFT 1668ms`. A crop of that frame is in `bench/video-chat-stats.png`.
+
+| | API test request | Live answer in the video |
+|---|---|---|
+| Path | `/v1/chat/completions`, curl | Web console Chat page |
+| Start | cold (first request after start) | warm (after a warm-up request) |
+| Tokens out | 63 | 16 |
+| Generation | 21.51 tok/s | 17.4 tok/s |
+| Time | 4.90 s end to end | 1.7 s to first token |
+| Source | `bench/mesh-response.json`, `bench/mesh-timing.txt` | `bench/video-chat-stats.png` |
+
+The two differ because the prompt, the answer length and the start state differ, and a 16 token answer gives a noisy rate. Neither replaces llama-bench.
 
 ## Reproduce on your own M1 Pro
 

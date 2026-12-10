@@ -23,7 +23,7 @@ To check the idea against the real stack, I installed Mesh LLM on my own laptop,
 3. **Maths.** Every figure on the page comes from the lines in this section.
 4. **Cost.** Electricity for your machines against renting the same tokens. The prices are editable examples.
 5. **Evidence.** The estimate next to a real llama-bench run on my MacBook Pro M1 Pro, with the raw output of all three runs.
-6. **Mesh LLM.** The output of `mesh-llm gpus` on my laptop, one API request through Mesh LLM, and a sketch of how MeshFit could plug into it.
+6. **Mesh LLM.** The output of `mesh-llm gpus` on my laptop, one API test request through Mesh LLM (21.51 tok/s), the separate live answer shown in the demo video (17.4 tok/s, labelled as a different run), and a sketch of how MeshFit could plug into it.
 7. **Built.** What the project shows, with each card pointing at its evidence on the page.
 
 A separate page at `/demo/` plays a two minute walkthrough in my own voice, with burned-in subtitles and clickable chapters.

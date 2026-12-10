@@ -1,0 +1,9 @@
+.wrangler/
+node_modules/
+.env
+.env.*
+!.env.example
+.DS_Store
+*.gguf
+bench/mesh-serve.log
+bench/*.stderr.txt

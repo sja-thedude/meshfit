@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>document.documentElement.classList.add("js")</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MeshFit: will your AI model run on the machines you own?</title>
@@ -47,10 +48,10 @@ a{color:inherit;text-decoration-color:var(--v);text-underline-offset:3px}
 .eyebrow::before{content:"";width:18px;height:2px;background:var(--v)}
 .lead{font-size:clamp(17px,1.6vw,19px);color:var(--soft);max-width:60ch}
 .mono{font-family:"JetBrains Mono",monospace}
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
-.reveal.in{opacity:1;transform:none}
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js .reveal.in{opacity:1;transform:none}
 .reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.hero-art .rise{transform:none}.hero-art .late{opacity:1}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}.hero-art .rise{transform:none}.hero-art .late{opacity:1}}
 </style>
 </head>
 <body>
@@ -411,7 +412,7 @@ td input{max-width:110px;min-height:42px;text-align:right}
   <div class="wrap">
     <div class="sec-head reveal">
       <div><span class="eyebrow">05 Evidence</span><h2>Measure before you believe</h2></div>
-      <p>Estimates are a starting point. Run the benchmark on each machine, type the measured speed, and the gap shows where the model of the hardware is wrong.</p>
+      <p>Estimates are a starting point. Run the benchmark on each machine, type the measured speed, and the gap shows where the estimate is off.</p>
     </div>
 
     <div class="ev">
@@ -449,7 +450,7 @@ build: 1579b0254 (12977)</pre>
       </div>
     </div>
 
-    <p class="measured reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg><span>Measured on my MacBook Pro M1 Pro (16 GB) with llama.cpp 1.1.1 (build 12977): Qwen3 8B Q4_K_M, 25.33 tokens/s generation, 251.91 tokens/s prompt processing. Median of 3 runs.</span></p>
+    <p class="measured reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg><span>Measured on my MacBook Pro M1 Pro (16 GB) with llama.cpp build 12977: Qwen3 8B Q4_K_M, 25.33 tokens/s generation, 251.91 tokens/s prompt processing. Median of 3 runs.</span></p>
 
     <div class="reveal">
       <pre id="cmd"></pre>
@@ -508,16 +509,19 @@ build: 1579b0254 (12977)</pre>
   Host RAM offload: off (0.0 GB more for the local fit with `gpu.host_ram_offload = true`, never advertised)
   A `serve --max-vram` ceiling would lower the usable share further.
 ggml_metal_pso_cache_flush: failed to serialize pipeline cache: Error Domain=MTLBinaryArchiveDomain Code=3 &quot;Nothing to serialize&quot; UserInfo={NSLocalizedDescription=Nothing to serialize}</pre>
+      <p class="note" style="margin-top:10px">System RAM: 16 GiB, which is 17.2 GB in decimal units. Same memory, two units; this Mac has 16 GB.</p>
     </div>
     <div class="card reveal d1">
       <h3>What it found</h3>
       <div class="kpis">
         <div><b>10.6 GB</b><span>usable for models, from mesh-llm</span></div>
         <div><b>10.7 GB</b><span>MeshFit preset for this Mac (two thirds of 16 GB)</span></div>
-        <div><b>4.90 s</b><span>one chat request, end to end, 63 tokens out</span></div>
-        <div><b>21.51 tok/s</b><span>generation reported by Mesh LLM's API timings</span></div>
+        <div><b>21.51 tok/s</b><span>API test request: generation, from the API's own timings</span></div>
+        <div><b>4.90 s</b><span>API test request: end to end, 63 tokens out</span></div>
+        <div><b>17.4 tok/s</b><span>Live answer in the video: generation, from Mesh LLM's stats line</span></div>
+        <div><b>1.7 s</b><span>Live answer in the video: first token, 16 tokens out</span></div>
       </div>
-      <p class="note" style="margin-top:12px">One request is a smoke test, not a benchmark. Generation through the API (21.51 tok/s) came in below llama-bench (25.33 tok/s) on the same file; the API figure includes chat templating and a cold first request.</p>
+      <p class="note" style="margin-top:12px">Two separate runs, so two different speeds. The API test was the first request after start (cold) and asked for three sentences; the video asks for one sentence after a warm-up request, and a 16 token answer gives a noisier rate. Neither is a benchmark: llama-bench (25.33 tok/s) is the controlled measurement.</p>
     </div>
   </div>
   <div class="card reveal" style="margin-top:20px">
@@ -651,7 +655,7 @@ if(RM)document.querySelectorAll(".pulses").forEach(g=>g.remove());
 const tween=(el,to,d,suffix="")=>{const from=el._v??0;el._v=to;if(RM||from===to){el.textContent=fmt(to,d)+suffix;return}const t0=performance.now(),D=700;const step=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);el.textContent=fmt(from+(to-from)*e,d)+suffix;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
 
 /* reveal + counters */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add("in");e.target.querySelectorAll("[data-count]").forEach(c=>tween(c,parseFloat(c.dataset.count),+c.dataset.dec));io.unobserve(e.target)}),{threshold:.15});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add("in");e.target.querySelectorAll("[data-count]").forEach(c=>tween(c,parseFloat(c.dataset.count),+c.dataset.dec));io.unobserve(e.target)}),{threshold:0,rootMargin:"0px 0px -6% 0px"});
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 
 $("model").innerHTML=MODELS.map(m=>`<option value="${m.id}">${m.name}</option>`).join("");

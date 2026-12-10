@@ -144,6 +144,8 @@ footer{border-top:1px solid var(--line);padding-block:28px}
           <div><dt>llama-bench prompt processing, median of 3</dt><dd>251.91 tok/s</dd></div>
           <div><dt>MeshFit estimate for the same run</dt><dd>24.1 tok/s</dd></div>
           <div><dt>Usable memory reported by mesh-llm gpus</dt><dd>10.6 GB</dd></div>
+          <div><dt>Live answer in the video (Mesh LLM stats line)</dt><dd>17.4 tok/s, first token 1.7 s</dd></div>
+          <div><dt>API test request (earlier, separate run)</dt><dd>21.51 tok/s, 4.90 s for 63 tokens</dd></div>
           <div><dt>Model</dt><dd>Qwen3 8B, Q4_K_M</dd></div>
         </dl>
         <div class="cta">
@@ -151,7 +153,7 @@ footer{border-top:1px solid var(--line);padding-block:28px}
           <a class="btn" href="/#evidence">See the raw output</a>
         </div>
       </div>
-      <p class="note" style="margin-top:14px">How this was edited: pauses longer than two seconds in my voice track were shortened, and no words were changed. Every page animation plays at its real speed. The Mesh LLM answer plays in real time, and its stats line shows the real timings: 17.4 tokens a second, first token after 1.7 seconds.</p>
+      <p class="note" style="margin-top:14px">How this was edited: pauses longer than two seconds in my voice track were shortened, and no words were changed. Every page animation plays at its real speed. The Mesh LLM answer plays in real time, and its stats line shows the real timings: 17.4 tokens a second, first token after 1.7 seconds. That is a different run from the API test request on the main page (21.51 tokens a second): a different prompt and length, and a warm start instead of a cold one.</p>
     </aside>
   </section>
 </main>
